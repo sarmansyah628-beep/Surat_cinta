@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Cinta Untukmu 💖</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffb6c1, #ffd6e0, #fff5f8);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .envelope {
+        width: 320px;
+        height: 220px;
+        background: #ff6680;
+        position: relative;
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        cursor: pointer;
+        transition: 0.5s;
+    }
+    .envelope:hover {
+        transform: scale(1.05);
+    }
+    .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-bottom: 110px solid #ff8099;
+        border-radius: 8px 8px 0 0;
+        z-index: 2;
+        transition: transform 1s;
+        transform-origin: top;
+    }
+    .letter {
+        width: 90%;
+        height: 90%;
+        background: white;
+        position: absolute;
+        top: 15px;
+        left: 5%;
+        border-radius: 6px;
+        padding: 20px;
+        box-sizing: border-box;
+        text-align: left;
+        transform: translateY(120%);
+        transition: transform 1s;
+        overflow: hidden;
+    }
+    .heart {
+        position: absolute;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 40px;
+        color: white;
+        transition: opacity 0.8s;
+    }
+    .btn {
+        display: inline-block;
+        margin-top: 20px;
+        background: #ff6680;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .btn:hover {
+        background: #ff4d6d;
+    }
+    @keyframes typing {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+    .typed-text {
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 3px solid #ff6680;
+        animation: typing 5s steps(40, end);
+    }
+</style>
+</head>
+<body>
+
+<div class="envelope" onclick="openLetter()">
+    <div class="flap" id="flap"></div>
+    <div class="letter" id="letter">
+        <h2 style="text-align:center; color:#ff6680;">Untukmu 💌</h2>
+        <p class="typed-text" id="typed"></p>
+        <button class="btn" onclick="reply()">Balas Perasaanku 💕</button>
+    </div>
+    <div class="heart" id="heart">💖</div>
+</div>
+
+<script>
+let opened = false;
+let text = "Hai... aku cuma ingin bilang, setiap kali aku melihatmu, dunia terasa berhenti sejenak. Senyummu seperti pagi yang menenangkan hatiku. Aku mungkin bukan yang sempurna, tapi aku ingin jadi alasan kamu tersenyum setiap hari. 💞";
+let index = 0;
+
+function openLetter() {
+    if (!opened) {
+        document.getElementById("flap").style.transform = "rotateX(180deg)";
+        document.getElementById("letter").style.transform = "translateY(0)";
+        document.getElementById("heart").style.opacity = "0";
+        opened = true;
+        typeText();
+    }
+}
+
+function typeText() {
+    let p = document.getElementById("typed");
+    if (index < text.length) {
+        p.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, 50);
+    }
+}
+
+function reply() {
+    const name = prompt("Ketik namamu dulu dong 😳💗");
+    if (name) {
+        alert(`Terima kasih, ${name} ❤️ Aku harap kamu merasakan hal yang sama...`);
+    } else {
+        alert("Yah... kamu gak mau balas perasaanku? 😢");
+    }
+}
+</script>
+
+</body>
+</html>
