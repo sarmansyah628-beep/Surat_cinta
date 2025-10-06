@@ -1,0 +1,242 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Selamat Hari Guru Nasional</title>
+  <meta name="description" content="Halaman interaktif ucapan Hari Guru Nasional — modern, responsif, dan menyentuh." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#f59e0b;--muted:#9ca3af;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:#e6eef8;background:linear-gradient(180deg,#071029 0%, var(--bg) 60%);}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
+    .card{width:100%;max-width:1000px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden;display:grid;grid-template-columns:1fr 420px;gap:24px;padding:28px}
+    @media (max-width:940px){.card{grid-template-columns:1fr;max-width:760px;padding:20px}}/* left */
+.cover{padding:18px 20px}
+.logo{display:flex;gap:12px;align-items:center}
+.logo .dot{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ef4444);display:flex;align-items:center;justify-content:center;font-weight:700;color:#081226}
+h1{margin:12px 0 0;font-size:28px;line-height:1.05}
+p.lead{color:var(--muted);margin-top:10px}
+
+.heart{display:inline-block;margin-top:14px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg, rgba(245,158,11,0.12), rgba(239,68,68,0.06));border:1px solid rgba(255,255,255,0.02)}
+
+/* quote carousel */
+.carousel{margin-top:20px;background:var(--glass);padding:14px;border-radius:12px}
+.quote{font-style:italic;font-size:18px}
+.by{margin-top:8px;font-weight:600;color:var(--muted)}
+
+/* form */
+form.message-box{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+input[type=text], textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none}
+textarea{min-height:110px;resize:vertical}
+.controls{display:flex;gap:8px;align-items:center}
+.btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#ef4444);color:#081226}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+/* right column */
+.side{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+.hero-card{background:linear-gradient(180deg,#06121b, rgba(255,255,255,0.015));padding:18px;border-radius:12px}
+.big{font-size:22px;font-weight:800}
+.small{font-size:13px;color:var(--muted)}
+
+/* confetti canvas overlay */
+canvas#confetti{position:fixed;left:0;top:0;pointer-events:none;z-index:80}
+
+/* animated teacher silhouette */
+.scene{margin-top:18px;height:160px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.teacher{width:120px;height:120px;background:linear-gradient(180deg,#0ea5a4,#0369a1);border-radius:18px;display:flex;align-items:center;justify-content:center;color:#052024;font-weight:800;transform:translateY(0);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.scene:hover .teacher{transform:translateY(-8px)}
+
+footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+/* toast */
+.toast{position:fixed;right:22px;bottom:22px;background:#03212b;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 18px rgba(2,6,23,0.6);z-index:90}
+
+/* accessible focus */
+a:focus,button:focus,input:focus,textarea:focus{outline:3px solid rgba(245,158,11,0.18)}
+
+  </style>
+</head>
+<body>
+<div class="watermark">firvezz</div>
+
+<style>
+.watermark {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+}
+</style>
+  <canvas id="confetti"></canvas>
+  <div class="wrap">
+    <div class="card" role="main" aria-labelledby="title">
+      <div class="cover">
+        <div class="logo" aria-hidden="true">
+          <div class="dot">G</div>
+          <div>
+            <div style="font-weight:700">Hari Guru Nasional</div>
+            <div class="small">Terima kasih, pahlawan tanpa tanda jasa</div>
+          </div>
+        </div>
+        <h1 id="title">Untuk Guru Tercinta</h1>
+        <p class="lead">Buat dan kirimkan pesan yang menyentuh — halaman ini membuatnya menjadi momen hangat dan berkesan.</p><div class="heart" id="summary">Klik tombol "Buat Ucapan" setelah menulis pesanmu — kami akan membuatnya menjadi kartu digital yang indah.</div>
+
+    <div class="carousel" aria-live="polite">
+      <div class="quote" id="quote">"Mengajar bukan hanya memberi jawaban — tetapi menyalakan rasa ingin tahu."</div>
+      <div class="by">— Untuk setiap guru yang memercikkan cahaya</div>
+    </div>
+
+    <form class="message-box" id="form">
+      <label class="small">Nama Anda</label>
+      <input id="from" type="text" placeholder="Contoh: Anisa" value="" />
+      <label class="small">Nama Guru / Penerima</label>
+      <input id="to" type="text" placeholder="Contoh: Pak Budi" value="" />
+      <label class="small">Tulis pesan (buat jadi menyentuh ❤️)</label>
+      <textarea id="message" placeholder="Terima kasih untuk segala ilmu...">Terima kasih Pak/Bu atas kesabaran, inspirasi, dan kerja keras yang tak pernah lelah. Karena Anda, aku berani bermimpi lebih besar.</textarea>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="make">Buat Ucapan</button>
+        <button type="button" class="btn btn-ghost" id="surprise">Kejutan Suara</button>
+        <button type="button" class="btn btn-ghost" id="download">Unduh Kartu</button>
+      </div>
+    </form>
+
+    <div id="result" style="margin-top:14px"></div>
+
+    <footer>Halaman ini dibuat sebagai penghormatan singkat. Sesuaikan pesanmu agar lebih personal.</footer>
+  </div>
+
+  <aside class="side" aria-label="Panel samping">
+    <div class="hero-card">
+      <div class="big">Selamat Hari Guru!</div>
+      <div class="small">25 November • Hari untuk menghormati dedikasi mereka</div>
+
+      <div class="scene" role="img" aria-label="Ilustrasi guru membawa buku">
+        <div class="teacher">G</div>
+      </div>
+
+      <div style="margin-top:12px;font-size:14px">Fitur interaktif:
+        <ul style="margin:8px 0 0 16px;color:var(--muted)">
+          <li>Buat kartu digital &unduh.</li>
+          <li>Efek confetti saat dikirim.</li>
+          <li>Suara pembacaan pesan (Text-to-Speech).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:12px;font-size:13px;color:var(--muted)">Quotes inspiratif
+      <ul style="margin:8px 0 0 14px">
+        <li>"Pendidikan adalah kunci masa depan."</li>
+        <li>"Guru mengubah dunia—satu murid setiap kali."</li>
+        <li>"Terima kasih karena percaya padaku."</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+  </div>  <div id="toast" class="toast" role="status" style="display:none">Kartu siap — silakan unduh atau dengarkan.</div>  <script>
+    // --- carousel quotes ---
+    const quotes = [
+      'Mengajar adalah menyalakan api, bukan mengisi bejana. — Plutarch',
+      'Guru memberi sayap pada anak yang ragu terbang. — Kata-kata penuh rasa',
+      'Terima kasih karena setiap hari menyalakan harapan baru.'
+    ];
+    let qi=0;const qEl=document.getElementById('quote');
+    setInterval(()=>{qi=(qi+1)%quotes.length; qEl.style.opacity=0; setTimeout(()=>{qEl.textContent=quotes[qi]; qEl.style.opacity=1},280)},5000);
+
+    // --- confetti simple ---
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = innerWidth; let H = canvas.height = innerHeight;
+    window.addEventListener('resize', ()=>{W=canvas.width=innerWidth; H=canvas.height=innerHeight});
+
+    function Confetti(){
+      this.x = Math.random()*W; this.y = -10 - Math.random()*H/2; this.r = 6+Math.random()*8; this.d = Math.random()*40+10;
+      this.tilt = Math.random()*10-10; this.color = ['#F59E0B','#EF4444','#06B6D4','#A78BFA'][Math.floor(Math.random()*4)];
+      this.draw = function(){ctx.beginPath(); ctx.ellipse(this.x,this.y,this.r,this.r/1.6, this.tilt*Math.PI/180,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill()}
+    }
+    let confs=[];
+    function burst(){ for(let i=0;i<120;i++) confs.push(new Confetti()); if(!anim) animate(); }
+    function step(){ctx.clearRect(0,0,W,H); for(let i=confs.length-1;i>=0;i--){let c=confs[i]; c.y += Math.sin(c.d)*1.6 + 2 + i/120; c.x += Math.cos(c.d)+Math.sin(i); c.tilt += 0.4; c.draw(); if(c.y>H+50) confs.splice(i,1)} }
+    let anim=false; function animate(){anim=true; step(); if(confs.length) requestAnimationFrame(animate); else anim=false}
+
+    // --- create card/preview ---
+    const makeBtn=document.getElementById('make');
+    const downloadBtn=document.getElementById('download');
+    const surpriseBtn=document.getElementById('surprise');
+    const toast=document.getElementById('toast');
+
+    function showToast(msg){toast.textContent=msg; toast.style.display='block'; setTimeout(()=>{toast.style.display='none'},3500)}
+
+    function buildCardHTML(to,from,message){
+      const date = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+      return `<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Kartu Untuk ${to}</title>
+        <style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:linear-gradient(180deg,#081226,#072035);color:#fff;padding:40px;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+        .card{background:rgba(255,255,255,0.04);padding:26px;border-radius:16px;max-width:720px}
+        h1{margin:0 0 6px 0}
+        p{color:#e6eef8}</style></head><body><div class=\"card\"><h1>Untuk ${to}</h1><p style=\"margin:8px 0 12px 0;white-space:pre-line\">${message.replace(/</g,'&lt;')}</p><p>Dengan hormat,<br><strong>${from}</strong></p><div style=\"margin-top:14px;color:#9ca3af;font-size:13px\">${date}</div></div></body></html>`}
+
+makeBtn.addEventListener('click', ()=>{
+  const from=document.getElementById('from').value || 'Temanmu';
+  const to=document.getElementById('to').value || 'Guru Tercinta';
+  const message=document.getElementById('message').value || 'Terima kasih atas segalanya.';
+  const html = buildCardHTML(to,from,message);
+
+  // show preview
+  const result = document.getElementById('result');
+  result.innerHTML = '<iframe style="width:100%;height:220px;border-radius:10px;border:0;overflow:hidden" srcdoc="'+html.replace(/\"/g,'&quot;')+'"></iframe>';
+
+  // trigger confetti
+  burst();
+  showToast('Kartu dibuat — preview siap!');
+});
+
+// --- download generated card as .html ---
+downloadBtn.addEventListener('click', ()=>{
+  const from=document.getElementById('from').value || 'Temanmu';
+  const to=document.getElementById('to').value || 'Guru Tercinta';
+  const message=document.getElementById('message').value || '';
+  const html = buildCardHTML(to,from,message);
+  const blob = new Blob([html], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `kartu-hari-guru-${to.replace(/\s+/g,'-').toLowerCase()}.html`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  showToast('Unduhan dimulai — simpan dan kirim ke gurumu!');
+});
+
+// --- Text to Speech surprise ---
+surpriseBtn.addEventListener('click', async ()=>{
+  const message=document.getElementById('message').value || '';
+  if(!('speechSynthesis' in window)){ alert('Browser Anda tidak mendukung Text-to-Speech.'); return }
+  const utter = new SpeechSynthesisUtterance(message);
+  // prefer Indonesian voice if available
+  const voices = speechSynthesis.getVoices();
+  const idVoice = voices.find(v=>/indonesia|bahasa/i.test(v.lang) || /id-/.test(v.lang));
+  if(idVoice) utter.voice = idVoice; utter.rate = 0.95; utter.pitch = 1;
+  speechSynthesis.cancel(); speechSynthesis.speak(utter);
+  burst(); showToast('Membacakan pesanmu...');
+});
+
+// preload voices for some browsers
+if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) { speechSynthesis.onvoiceschanged = ()=>{} }
+
+// keyboard shortcut: Ctrl+Enter to make
+document.getElementById('form').addEventListener('keydown', (e)=>{ if(e.ctrlKey && e.key === 'Enter') makeBtn.click() });
+
+// small accessibility improvement: announce confetti by adding aria-live text
+// (we reuse the toast element for screen readers)
+
+// initial gentle entrance animation
+document.querySelector('.card').style.transform='translateY(6px)';
+setTimeout(()=>{document.querySelector('.card').style.transform='translateY(0)';},80);
+
+  </script>
+</body>
+</html>
